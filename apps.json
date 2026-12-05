@@ -1,0 +1,29 @@
+{
+  "site": {
+    "domain": "freekidapps.org",
+    "organization": "FreeKidApps",
+    "githubOrgUrl": "https://github.com/ykmobile1234-coder"
+  },
+  "apps": [
+    {
+      "id": "kaboom",
+      "name": "Kaboom",
+      "tagline": "Fast, playful fun right in your browser — jump in and play!",
+      "description": "Kaboom is an upbeat, kid-friendly browser game built for quick laughs and replayable rounds. No downloads, no accounts, and no ads — just tap Play and start having fun on any tablet, Chromebook, or computer.",
+      "url": "https://kaboom.freekidapps.org",
+      "repoUrl": "https://github.com/ykmobile1234-coder/kaboom",
+      "image": "assets/kaboom-cover.jpg",
+      "imageAlt": "Playful illustrated confetti burst cloud with colorful stars and sparkles for Kaboom",
+      "category": "Games",
+      "ages": "Ages 5+",
+      "status": "live",
+      "featured": true,
+      "accent": "coral",
+      "highlights": [
+        "Instant play in any browser",
+        "Zero ads, zero pop-ups, no sign-up",
+        "Touch-friendly for iPads & Chromebooks"
+      ]
+    }
+  ]
+}

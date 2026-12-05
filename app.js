@@ -1,0 +1,390 @@
+/**
+ * FreeKidApps.org Hub Controller
+ * Loads the app catalog from apps.json and renders the featured spotlight,
+ * multi-app grid, category filters, search, and accessible app details modal.
+ */
+
+const FALLBACK_CATALOG = {
+  apps: [
+    {
+      id: "kaboom",
+      name: "Kaboom",
+      tagline: "Fast, playful fun right in your browser — jump in and play!",
+      description:
+        "Kaboom is an upbeat, kid-friendly browser game built for quick laughs and replayable rounds. No downloads, no accounts, and no ads — just tap Play and start having fun on any tablet, Chromebook, or computer.",
+      url: "https://kaboom.freekidapps.org",
+      repoUrl: "https://github.com/ykmobile1234-coder/kaboom",
+      image: "assets/kaboom-cover.jpg",
+      imageAlt: "Playful illustrated confetti burst cloud with colorful stars and sparkles for Kaboom",
+      category: "Games",
+      ages: "Ages 5+",
+      status: "live",
+      featured: true,
+      accent: "coral",
+      highlights: [
+        "Instant play in any browser",
+        "Zero ads, zero pop-ups, no sign-up",
+        "Touch-friendly for iPads & Chromebooks",
+      ],
+    },
+  ],
+};
+
+const state = {
+  apps: [],
+  activeCategory: "All",
+  searchQuery: "",
+};
+
+const elements = {
+  toolbar: document.getElementById("catalog-toolbar"),
+  categoryFilters: document.getElementById("category-filters"),
+  searchInput: document.getElementById("app-search"),
+  featuredMount: document.getElementById("featured-app-mount"),
+  appsGrid: document.getElementById("apps-grid"),
+  dialog: document.getElementById("app-details-dialog"),
+  dialogClose: document.getElementById("dialog-close-btn"),
+  dialogImage: document.getElementById("dialog-image"),
+  dialogTags: document.getElementById("dialog-tags"),
+  dialogTitle: document.getElementById("dialog-title"),
+  dialogUrlPill: document.getElementById("dialog-url-pill"),
+  dialogDescription: document.getElementById("dialog-description"),
+  dialogHighlights: document.getElementById("dialog-highlights"),
+  dialogPlayBtn: document.getElementById("dialog-play-btn"),
+  dialogRepoBtn: document.getElementById("dialog-repo-btn"),
+};
+
+function formatHost(url) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
+function getButtonVariant(accent) {
+  if (accent === "sky") return "btn--sky";
+  if (accent === "meadow") return "btn--meadow";
+  return "btn--primary";
+}
+
+function createCheckIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.6");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M20 6 9 17l-5-5");
+  svg.appendChild(path);
+  return svg;
+}
+
+function createExternalArrowIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.4");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const p1 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p1.setAttribute("d", "M7 17 17 7");
+  const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p2.setAttribute("d", "M7 7h10v10");
+  svg.append(p1, p2);
+  return svg;
+}
+
+function createTag(text, modifier) {
+  const span = document.createElement("span");
+  span.className = `tag tag--${modifier}`;
+  span.textContent = text;
+  return span;
+}
+
+function openAppDialog(app) {
+  if (!elements.dialog) return;
+
+  elements.dialogImage.src = app.image;
+  elements.dialogImage.alt = app.imageAlt || `${app.name} artwork`;
+  elements.dialogTitle.textContent = app.name;
+  elements.dialogDescription.textContent = app.description || app.tagline;
+
+  elements.dialogUrlPill.textContent = formatHost(app.url);
+  elements.dialogUrlPill.href = app.url;
+
+  elements.dialogTags.replaceChildren();
+  if (app.category) elements.dialogTags.appendChild(createTag(app.category, "category"));
+  if (app.ages) elements.dialogTags.appendChild(createTag(app.ages, "age"));
+
+  elements.dialogHighlights.replaceChildren();
+  (app.highlights || []).forEach((item) => {
+    const li = document.createElement("li");
+    li.append(createCheckIcon(), document.createTextNode(item));
+    elements.dialogHighlights.appendChild(li);
+  });
+
+  elements.dialogPlayBtn.href = app.url;
+  elements.dialogPlayBtn.className = `btn ${getButtonVariant(app.accent)}`;
+  elements.dialogPlayBtn.replaceChildren(
+    document.createTextNode(`Play ${app.name}`),
+    createExternalArrowIcon()
+  );
+
+  if (app.repoUrl) {
+    elements.dialogRepoBtn.href = app.repoUrl;
+    elements.dialogRepoBtn.hidden = false;
+  } else {
+    elements.dialogRepoBtn.hidden = true;
+  }
+
+  elements.dialog.showModal();
+}
+
+function createFeaturedCard(app) {
+  const article = document.createElement("article");
+  article.className = "featured-app";
+  article.id = `app-featured-${app.id}`;
+
+  const media = document.createElement("div");
+  media.className = "featured-media";
+  const img = document.createElement("img");
+  img.src = app.image;
+  img.alt = app.imageAlt || `${app.name} cover illustration`;
+  img.loading = "eager";
+  media.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "featured-body";
+
+  const tags = document.createElement("div");
+  tags.className = "tag-row";
+  tags.appendChild(createTag("Featured App", "featured"));
+  if (app.category) tags.appendChild(createTag(app.category, "category"));
+  if (app.ages) tags.appendChild(createTag(app.ages, "age"));
+
+  const title = document.createElement("h3");
+  title.className = "featured-title";
+  title.textContent = app.name;
+
+  const domainLink = document.createElement("a");
+  domainLink.className = "featured-domain";
+  domainLink.href = app.url;
+  domainLink.target = "_blank";
+  domainLink.rel = "noopener noreferrer";
+  domainLink.textContent = formatHost(app.url);
+
+  const desc = document.createElement("p");
+  desc.className = "featured-desc";
+  desc.textContent = app.description || app.tagline;
+
+  const highlights = document.createElement("ul");
+  highlights.className = "highlight-list";
+  (app.highlights || []).forEach((item) => {
+    const li = document.createElement("li");
+    li.append(createCheckIcon(), document.createTextNode(item));
+    highlights.appendChild(li);
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const playLink = document.createElement("a");
+  playLink.id = `play-${app.id}-btn`;
+  playLink.className = `btn ${getButtonVariant(app.accent)}`;
+  playLink.href = app.url;
+  playLink.target = "_blank";
+  playLink.rel = "noopener noreferrer";
+  playLink.append(document.createTextNode(`Play ${app.name}`), createExternalArrowIcon());
+
+  const infoBtn = document.createElement("button");
+  infoBtn.type = "button";
+  infoBtn.id = `details-${app.id}-btn`;
+  infoBtn.className = "btn btn--secondary btn--sm";
+  infoBtn.textContent = "App Details";
+  infoBtn.addEventListener("click", () => openAppDialog(app));
+
+  actions.append(playLink, infoBtn);
+  body.append(tags, title, domainLink, desc, highlights, actions);
+  article.append(media, body);
+  return article;
+}
+
+function createAppCard(app) {
+  const article = document.createElement("article");
+  article.className = "app-card";
+  article.id = `app-card-${app.id}`;
+
+  const media = document.createElement("div");
+  media.className = "app-card-media";
+  const img = document.createElement("img");
+  img.src = app.image;
+  img.alt = app.imageAlt || `${app.name} cover illustration`;
+  img.loading = "lazy";
+  media.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "app-card-body";
+
+  const tags = document.createElement("div");
+  tags.className = "tag-row";
+  if (app.category) tags.appendChild(createTag(app.category, "category"));
+  if (app.ages) tags.appendChild(createTag(app.ages, "age"));
+
+  const title = document.createElement("h3");
+  title.className = "app-card-title";
+  title.textContent = app.name;
+
+  const desc = document.createElement("p");
+  desc.className = "app-card-desc";
+  desc.textContent = app.tagline || app.description;
+
+  const footer = document.createElement("div");
+  footer.className = "app-card-footer";
+
+  const playLink = document.createElement("a");
+  playLink.id = `play-${app.id}-btn`;
+  playLink.className = `btn ${getButtonVariant(app.accent)} btn--sm`;
+  playLink.href = app.url;
+  playLink.target = "_blank";
+  playLink.rel = "noopener noreferrer";
+  playLink.append(document.createTextNode("Play"), createExternalArrowIcon());
+
+  const infoBtn = document.createElement("button");
+  infoBtn.type = "button";
+  infoBtn.id = `details-${app.id}-btn`;
+  infoBtn.className = "btn btn--secondary btn--sm";
+  infoBtn.textContent = "Details";
+  infoBtn.addEventListener("click", () => openAppDialog(app));
+
+  footer.append(playLink, infoBtn);
+  body.append(tags, title, desc, footer);
+  article.append(media, body);
+  return article;
+}
+
+function renderFilters() {
+  const categories = ["All", ...new Set(state.apps.map((a) => a.category).filter(Boolean))];
+  const shouldShowToolbar = state.apps.length > 1;
+  elements.toolbar.hidden = !shouldShowToolbar;
+
+  if (!shouldShowToolbar) return;
+
+  elements.categoryFilters.replaceChildren();
+  categories.forEach((category) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-pill";
+    btn.textContent = category;
+    btn.setAttribute("aria-pressed", String(state.activeCategory === category));
+    btn.addEventListener("click", () => {
+      state.activeCategory = category;
+      renderFilters();
+      renderCatalog();
+    });
+    elements.categoryFilters.appendChild(btn);
+  });
+}
+
+function renderCatalog() {
+  const query = state.searchQuery.trim().toLowerCase();
+
+  const filtered = state.apps.filter((app) => {
+    const matchesCategory =
+      state.activeCategory === "All" || app.category === state.activeCategory;
+    const haystack = `${app.name} ${app.tagline} ${app.description} ${app.category} ${app.ages}`.toLowerCase();
+    const matchesSearch = !query || haystack.includes(query);
+    return matchesCategory && matchesSearch;
+  });
+
+  elements.featuredMount.replaceChildren();
+  elements.appsGrid.replaceChildren();
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    const h3 = document.createElement("h3");
+    h3.textContent = "No matching apps found";
+    const p = document.createElement("p");
+    p.textContent = "Try clearing your search or choosing another category.";
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "btn btn--secondary btn--sm";
+    resetBtn.textContent = "Show All Apps";
+    resetBtn.addEventListener("click", () => {
+      state.activeCategory = "All";
+      state.searchQuery = "";
+      elements.searchInput.value = "";
+      renderFilters();
+      renderCatalog();
+    });
+    empty.append(h3, p, resetBtn);
+    elements.featuredMount.appendChild(empty);
+    return;
+  }
+
+  const featuredApp =
+    state.activeCategory === "All" && !query
+      ? filtered.find((app) => app.featured) || filtered[0]
+      : null;
+
+  if (featuredApp) {
+    elements.featuredMount.appendChild(createFeaturedCard(featuredApp));
+  }
+
+  const gridApps = featuredApp
+    ? filtered.filter((app) => app.id !== featuredApp.id)
+    : filtered;
+
+  gridApps.forEach((app) => {
+    elements.appsGrid.appendChild(createAppCard(app));
+  });
+}
+
+function setupDialog() {
+  if (!elements.dialog) return;
+
+  elements.dialogClose?.addEventListener("click", () => {
+    elements.dialog.close();
+  });
+
+  elements.dialog.addEventListener("click", (event) => {
+    if (event.target === elements.dialog) {
+      elements.dialog.close();
+    }
+  });
+}
+
+async function init() {
+  setupDialog();
+
+  elements.searchInput?.addEventListener("input", (event) => {
+    state.searchQuery = event.target.value;
+    renderCatalog();
+  });
+
+  try {
+    const response = await fetch("./apps.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    state.apps = (data.apps || []).filter((app) => app.status !== "hidden");
+  } catch {
+    state.apps = FALLBACK_CATALOG.apps;
+  }
+
+  renderFilters();
+  renderCatalog();
+}
+
+init();
