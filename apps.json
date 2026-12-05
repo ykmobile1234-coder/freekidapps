@@ -2,6 +2,7 @@
   "site": {
     "domain": "freekidapps.org",
     "organization": "FreeKidApps",
+    "feedbackEmail": "feedback@freekidapps.org",
     "githubOrgUrl": "https://github.com/ykmobile1234-coder"
   },
   "apps": [
