@@ -8,21 +8,21 @@
     {
       "id": "kaboom",
       "name": "Kaboom",
-      "tagline": "Fast, playful fun right in your browser — jump in and play!",
-      "description": "Kaboom is an upbeat, kid-friendly browser game built for quick laughs and replayable rounds. No downloads, no accounts, and no ads — just tap Play and start having fun on any tablet, Chromebook, or computer.",
+      "tagline": "A hilarious kids routine & timer dashboard with funny cartoon countdown buddies!",
+      "description": "Turn daily routines into playtime! Kids set up Morning, Afternoon, and Evening missions and watch goofy cartoon buddies — a silly fuse bomb, overflowing bathtub, sneezing volcano, sleepy T-Rex, and practice buddies — react as time ticks down. Earn stars toward rewards, celebrate with confetti, and install fullscreen on any iPad.",
       "url": "https://kaboom.freekidapps.org",
-      "repoUrl": "https://github.com/ykmobile1234-coder/kaboom",
+      "repoUrl": "https://github.com/ykmobile1234-coder/task-dashboard",
       "image": "assets/kaboom-cover.jpg",
       "imageAlt": "Playful illustrated confetti burst cloud with colorful stars and sparkles for Kaboom",
-      "category": "Games",
-      "ages": "Ages 5+",
+      "category": "Routines & Timers",
+      "ages": "Ages 4–10",
       "status": "live",
       "featured": true,
       "accent": "coral",
       "highlights": [
-        "Instant play in any browser",
-        "Zero ads, zero pop-ups, no sign-up",
-        "Touch-friendly for iPads & Chromebooks"
+        "Funny cartoon countdown & practice buddies",
+        "Star jar, confetti celebrations & rewards shelf",
+        "Optional Parent PIN lock & iPad Home Screen PWA"
       ]
     }
   ]

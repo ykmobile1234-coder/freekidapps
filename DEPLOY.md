@@ -49,23 +49,27 @@ You have two great **$0/month** hosting choices — both support automatic HTTPS
 
 ---
 
-## Step 3: Connect Your Existing `kaboom` Repo to `kaboom.freekidapps.org`
+## Step 3: Connect Kaboom (`ykmobile1234-coder/task-dashboard`) to `kaboom.freekidapps.org`
 
-Because each app uses its own subdomain (`kaboom.freekidapps.org`), your `kaboom` app serves from root `/` with **no base-path changes needed**.
+Because each app uses its own subdomain (`kaboom.freekidapps.org`), your Vite app in `ykmobile1234-coder/task-dashboard` serves from root `/` with **no base-path changes needed**.
 
-### If hosting `kaboom` on Cloudflare Pages (easiest):
-1. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select your `kaboom` repo.
-2. Pick the framework preset (e.g., Vite / React / Next.js / None for static HTML) and click **Save and Deploy**.
-3. Go to **Custom domains → Set up a custom domain** and enter **`kaboom.freekidapps.org`**.
-4. Cloudflare automatically adds the `CNAME` record and issues HTTPS — live in ~1 minute!
+### If hosting `task-dashboard` on Cloudflare Pages (easiest):
+1. In **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**, select **`ykmobile1234-coder/task-dashboard`**.
+2. Use these build settings:
+   - **Framework preset:** Vite
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+3. Click **Save and Deploy**.
+4. Go to **Custom domains → Set up a custom domain** and enter **`kaboom.freekidapps.org`**.
+5. Cloudflare automatically adds the `CNAME` record and issues HTTPS — live in ~1 minute!
 
-### If hosting `kaboom` on GitHub Pages:
-1. Enable GitHub Pages in your `kaboom` repo (**Settings → Pages**).
+### If hosting `task-dashboard` on GitHub Pages:
+1. Enable GitHub Pages in **`ykmobile1234-coder/task-dashboard`** (**Settings → Pages → Source: GitHub Actions**).
 2. At your DNS provider, add **one `CNAME` record**:
    - **Type:** `CNAME`
    - **Name:** `kaboom`
    - **Target:** `ykmobile1234-coder.github.io`
-3. In your `kaboom` repo's **Settings → Pages → Custom domain**, enter `kaboom.freekidapps.org`, click **Save**, and enable **Enforce HTTPS**.
+3. In **`task-dashboard`**'s **Settings → Pages → Custom domain**, enter `kaboom.freekidapps.org`, click **Save**, and enable **Enforce HTTPS**.
 
 ---
 
