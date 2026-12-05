@@ -11,7 +11,7 @@ const FALLBACK_CATALOG = {
       name: "Kaboom",
       tagline: "A hilarious kids routine & timer dashboard with funny cartoon countdown buddies!",
       description:
-        "Turn daily routines into playtime! Kids set up Morning, Afternoon, and Evening missions and watch goofy cartoon buddies — a silly fuse bomb, overflowing bathtub, sneezing volcano, sleepy T-Rex, and practice buddies — react as time ticks down. Earn stars toward rewards, celebrate with confetti, and install fullscreen on any iPad.",
+        "Make daily routines fun! Kids set up Morning, Afternoon, and Evening tasks and watch goofy cartoon buddies — a fuse bomb in sneakers, splashing aqua tank, magma volcano, sleepy T-Rex, and practice buddies — react as time ticks down. Earn stars toward rewards, celebrate with confetti, and install fullscreen on any iPad.",
       url: "https://kaboom.freekidapps.org",
       repoUrl: "https://github.com/ykmobile1234-coder/task-dashboard",
       image: "assets/kaboom-cover.jpg",
@@ -19,6 +19,7 @@ const FALLBACK_CATALOG = {
         "Comic illustration of Kaboom's fuse bomb in red sneakers alongside a green T-Rex, volcano, splashing aqua tank, and star alarm clock",
       category: "Routines & Timers",
       ages: "Ages 4–10",
+      ctaLabel: "Open Kaboom",
       status: "live",
       featured: true,
       accent: "coral",
@@ -139,7 +140,7 @@ function openAppDialog(app) {
   elements.dialogPlayBtn.href = app.url;
   elements.dialogPlayBtn.className = `btn ${getButtonVariant(app.accent)}`;
   elements.dialogPlayBtn.replaceChildren(
-    document.createTextNode(`Play ${app.name}`),
+    document.createTextNode(app.ctaLabel || `Open ${app.name}`),
     createExternalArrowIcon()
   );
 
@@ -201,13 +202,16 @@ function createFeaturedCard(app) {
   const actions = document.createElement("div");
   actions.className = "card-actions";
 
-  const playLink = document.createElement("a");
-  playLink.id = `play-${app.id}-btn`;
-  playLink.className = `btn ${getButtonVariant(app.accent)}`;
-  playLink.href = app.url;
-  playLink.target = "_blank";
-  playLink.rel = "noopener noreferrer";
-  playLink.append(document.createTextNode(`Play ${app.name}`), createExternalArrowIcon());
+  const openLink = document.createElement("a");
+  openLink.id = `open-${app.id}-btn`;
+  openLink.className = `btn ${getButtonVariant(app.accent)}`;
+  openLink.href = app.url;
+  openLink.target = "_blank";
+  openLink.rel = "noopener noreferrer";
+  openLink.append(
+    document.createTextNode(app.ctaLabel || `Open ${app.name}`),
+    createExternalArrowIcon()
+  );
 
   const infoBtn = document.createElement("button");
   infoBtn.type = "button";
@@ -216,7 +220,7 @@ function createFeaturedCard(app) {
   infoBtn.textContent = "App Details";
   infoBtn.addEventListener("click", () => openAppDialog(app));
 
-  actions.append(playLink, infoBtn);
+  actions.append(openLink, infoBtn);
   body.append(tags, title, domainLink, desc, highlights, actions);
   article.append(media, body);
   return article;
@@ -254,13 +258,16 @@ function createAppCard(app) {
   const footer = document.createElement("div");
   footer.className = "app-card-footer";
 
-  const playLink = document.createElement("a");
-  playLink.id = `play-${app.id}-btn`;
-  playLink.className = `btn ${getButtonVariant(app.accent)} btn--sm`;
-  playLink.href = app.url;
-  playLink.target = "_blank";
-  playLink.rel = "noopener noreferrer";
-  playLink.append(document.createTextNode("Play"), createExternalArrowIcon());
+  const openLink = document.createElement("a");
+  openLink.id = `open-${app.id}-btn`;
+  openLink.className = `btn ${getButtonVariant(app.accent)} btn--sm`;
+  openLink.href = app.url;
+  openLink.target = "_blank";
+  openLink.rel = "noopener noreferrer";
+  openLink.append(
+    document.createTextNode(app.shortCtaLabel || "Open"),
+    createExternalArrowIcon()
+  );
 
   const infoBtn = document.createElement("button");
   infoBtn.type = "button";
@@ -269,7 +276,7 @@ function createAppCard(app) {
   infoBtn.textContent = "Details";
   infoBtn.addEventListener("click", () => openAppDialog(app));
 
-  footer.append(playLink, infoBtn);
+  footer.append(openLink, infoBtn);
   body.append(tags, title, desc, footer);
   article.append(media, body);
   return article;
