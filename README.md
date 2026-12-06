@@ -10,7 +10,7 @@ Each app lives in its own independent GitHub repository and is published on its 
 - `styles.css` — Handcrafted Vanilla CSS design system
 - `app.js` — Loads `apps.json`, renders the featured spotlight & app grid, handles category filtering, search, and app details modal
 - `apps.json` — Single source of truth for every app listed on `freekidapps.org`
-- `privacy.html` — Plain-English zero-data-collection privacy policy for families and schools
+- `privacy.html` — Plain-English privacy policy for families and schools
 - `404.html` — Kid-friendly not-found page
 - `assets/` — Site favicon and custom illustrations
 - `DEPLOY.md` — Step-by-step guide to register `freekidapps.org`, host for free, and connect app subdomains like `kaboom.freekidapps.org`
@@ -38,7 +38,7 @@ Each app lives in its own independent GitHub repository and is published on its 
   "accent": "sky",
   "highlights": [
     "Instant play in any browser",
-    "Zero ads or sign-ups",
+    "Zero ads or tracking cookies",
     "Great for tablets & Chromebooks"
   ]
 }
