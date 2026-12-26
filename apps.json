@@ -26,6 +26,27 @@
         "Star jar, confetti celebrations & rewards shelf",
         "Optional Parent PIN lock — works right in your web browser"
       ]
+    },
+    {
+      "id": "gomoku",
+      "name": "Gomoku",
+      "tagline": "Classic Five in a Row strategy board game — play against the computer or a friend!",
+      "description": "Place black and white stones on a 15×15 wooden board and race to connect five in a row! Challenge the computer across Easy, Medium, and Hard levels or play 2-player local matches on the same device. Includes danger highlights when you need to defend, up to 3 undos per game, and saved win/loss scores right in your browser.",
+      "url": "https://gomoku.freekidapps.org",
+      "repoUrl": "https://github.com/ykmobile1234-coder/gomoku-game",
+      "image": "assets/gomoku-cover.jpg",
+      "imageAlt": "Comic illustration of a wooden Gomoku board with smiling black and white stones and a glowing winning line of five happy white stones celebrating with stars and confetti",
+      "category": "Board Games",
+      "ages": "Ages 6+",
+      "ctaLabel": "Play Gomoku",
+      "status": "live",
+      "featured": false,
+      "accent": "sky",
+      "highlights": [
+        "1-Player vs Computer (Easy, Medium & Hard) or 2-Player Local",
+        "Color-coded defense alerts for open-3 and 4-in-a-row threats",
+        "Saved per-level win/loss scores and up to 3 undos per game"
+      ]
     }
   ]
 }
