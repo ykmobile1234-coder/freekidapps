@@ -55,13 +55,14 @@
           <a class="nav-link" href="#apps" id="nav-apps">Apps</a>
           <a class="nav-link" href="#families" id="nav-families">For Families</a>
           <a class="nav-link" href="privacy.html" id="nav-privacy">Privacy</a>
-          <a
-            class="nav-link"
-            href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback"
+          <button
+            type="button"
+            class="nav-link nav-link--btn"
             id="nav-feedback"
+            data-open-feedback
           >
             Feedback
-          </a>
+          </button>
           <a
             class="nav-link nav-link--github"
             href="https://github.com/ykmobile1234-coder/freekidapps"
@@ -181,23 +182,32 @@
           <div class="apps-grid" id="apps-grid" aria-live="polite"></div>
 
           <!-- Growing Library Notice -->
-          <aside class="more-apps-panel" aria-label="More apps coming soon">
+          <aside class="more-apps-panel" id="feedback" aria-label="More apps coming soon">
             <div>
               <h3>More free kid apps on the way</h3>
               <p>
                 FreeKidApps.org is a growing home for safe, independent browser apps.
                 Have feedback or an idea for a kid app? Email us at
-                <a href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback"><strong>feedback@freekidapps.org</strong></a>.
+                <code class="inline-email">feedback@freekidapps.org</code>.
               </p>
             </div>
             <div class="card-actions">
-              <a
+              <button
+                type="button"
                 class="btn btn--primary btn--sm"
-                href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback"
                 id="send-feedback-btn"
+                data-open-feedback
               >
                 Send Feedback
-              </a>
+              </button>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                id="inline-copy-email-btn"
+                data-copy-email="feedback@freekidapps.org"
+              >
+                Copy Email
+              </button>
               <a
                 class="btn btn--secondary btn--sm"
                 href="https://github.com/ykmobile1234-coder/freekidapps"
@@ -294,7 +304,14 @@
           <a href="#apps">All Apps</a>
           <a href="#families">For Families</a>
           <a href="privacy.html">Privacy Policy</a>
-          <a href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback">Feedback</a>
+          <button
+            type="button"
+            class="footer-link-btn"
+            id="footer-feedback-btn"
+            data-open-feedback
+          >
+            Feedback
+          </button>
           <a
             href="https://github.com/ykmobile1234-coder/freekidapps"
             target="_blank"
@@ -329,6 +346,53 @@
           </a>
           <a id="dialog-repo-btn" class="btn btn--secondary btn--sm" href="#" target="_blank" rel="noopener noreferrer">
             View Source
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Native Accessible Feedback Dialog -->
+    <dialog class="app-dialog feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+      <div class="feedback-dialog-header">
+        <h3 id="feedback-dialog-title">Send Feedback</h3>
+        <button type="button" class="dialog-close feedback-dialog-close" id="feedback-dialog-close-btn" aria-label="Close feedback dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-content">
+        <p>Have an idea for a kid app, a bug report, or feedback? Copy our email address or compose right in your browser:</p>
+        <div class="email-copy-row">
+          <code class="email-address-pill" id="feedback-email-text">feedback@freekidapps.org</code>
+          <button
+            type="button"
+            class="btn btn--primary btn--sm"
+            id="copy-feedback-email-btn"
+            data-copy-email="feedback@freekidapps.org"
+          >
+            Copy Email
+          </button>
+        </div>
+        <div class="feedback-webmail-actions">
+          <a
+            class="btn btn--secondary btn--sm"
+            id="feedback-gmail-link"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=feedback@freekidapps.org&su=FreeKidApps.org%20Feedback"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Gmail
+          </a>
+          <a
+            class="btn btn--secondary btn--sm"
+            id="feedback-outlook-link"
+            href="https://outlook.live.com/mail/0/deeplink/compose?to=feedback@freekidapps.org&subject=FreeKidApps.org%20Feedback"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Outlook
           </a>
         </div>
       </div>

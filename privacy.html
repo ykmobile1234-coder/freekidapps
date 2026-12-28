@@ -31,7 +31,7 @@
           <a class="nav-link" href="./#apps">Apps</a>
           <a class="nav-link" href="./#families">For Families</a>
           <a class="nav-link" href="privacy.html" aria-current="page">Privacy</a>
-          <a class="nav-link" href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback">Feedback</a>
+          <a class="nav-link" href="./#feedback">Feedback</a>
         </nav>
       </div>
     </header>
@@ -74,8 +74,34 @@
           <h2>5. Questions &amp; Feedback</h2>
           <p>
             Parents and teachers can reach us anytime at
-            <a href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Question">feedback@freekidapps.org</a>.
+            <code class="inline-email">feedback@freekidapps.org</code>.
           </p>
+          <div class="card-actions" style="margin-top: 0.75rem;">
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              id="privacy-copy-email-btn"
+              data-copy-email="feedback@freekidapps.org"
+            >
+              Copy Email
+            </button>
+            <a
+              class="btn btn--secondary btn--sm"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=feedback@freekidapps.org&su=FreeKidApps.org%20Question"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Gmail
+            </a>
+            <a
+              class="btn btn--secondary btn--sm"
+              href="https://outlook.live.com/mail/0/deeplink/compose?to=feedback@freekidapps.org&subject=FreeKidApps.org%20Question"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Outlook
+            </a>
+          </div>
 
           <p style="margin-top: 2rem;">
             <a class="btn btn--secondary btn--sm" href="./">← Back to FreeKidApps.org</a>
@@ -96,10 +122,47 @@
         <nav class="footer-links" aria-label="Footer">
           <a href="./#apps">All Apps</a>
           <a href="privacy.html">Privacy Policy</a>
-          <a href="mailto:feedback@freekidapps.org?subject=FreeKidApps.org%20Feedback">Feedback</a>
+          <a href="./#feedback">Feedback</a>
           <a href="https://github.com/ykmobile1234-coder/freekidapps" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
     </footer>
+
+    <script>
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      document.querySelectorAll("[data-copy-email]").forEach((button) => {
+        if (!button.dataset.originalLabel) {
+          button.dataset.originalLabel = button.textContent.trim();
+        }
+        let resetTimer;
+        button.addEventListener("click", async () => {
+          const ok = await copyText(button.dataset.copyEmail);
+          if (!ok) return;
+          button.textContent = "Copied!";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            button.textContent = button.dataset.originalLabel;
+          }, 2200);
+        });
+      });
+    </script>
   </body>
 </html>

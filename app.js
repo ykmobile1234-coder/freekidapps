@@ -397,6 +397,83 @@ function setupDialog() {
   });
 }
 
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below handles restricted contexts or permissions
+    }
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const copied = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  return copied;
+}
+
+function setupFeedback(feedbackEmail) {
+  const email = feedbackEmail || "feedback@freekidapps.org";
+  const encodedEmail = encodeURIComponent(email);
+  const subject = encodeURIComponent("FreeKidApps.org Feedback");
+
+  const feedbackDialog = document.getElementById("feedback-dialog");
+  const feedbackCloseBtn = document.getElementById("feedback-dialog-close-btn");
+  const feedbackEmailText = document.getElementById("feedback-email-text");
+  const gmailLink = document.getElementById("feedback-gmail-link");
+  const outlookLink = document.getElementById("feedback-outlook-link");
+
+  if (feedbackEmailText) feedbackEmailText.textContent = email;
+  if (gmailLink) {
+    gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodedEmail}&su=${subject}`;
+  }
+  if (outlookLink) {
+    outlookLink.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodedEmail}&subject=${subject}`;
+  }
+
+  if (feedbackDialog) {
+    document.querySelectorAll("[data-open-feedback]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        feedbackDialog.showModal();
+      });
+    });
+
+    feedbackCloseBtn?.addEventListener("click", () => {
+      feedbackDialog.close();
+    });
+
+    feedbackDialog.addEventListener("click", (event) => {
+      if (event.target === feedbackDialog) {
+        feedbackDialog.close();
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.dataset.copyEmail = email;
+    if (!btn.dataset.originalLabel) {
+      btn.dataset.originalLabel = btn.textContent.trim();
+    }
+    let resetTimer;
+    btn.addEventListener("click", async () => {
+      const ok = await copyTextToClipboard(btn.dataset.copyEmail);
+      if (!ok) return;
+      btn.textContent = "Copied!";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        btn.textContent = btn.dataset.originalLabel;
+      }, 2200);
+    });
+  });
+}
+
 async function init() {
   setupDialog();
 
@@ -405,15 +482,19 @@ async function init() {
     renderCatalog();
   });
 
+  let feedbackEmail = "feedback@freekidapps.org";
+
   try {
     const response = await fetch("./apps.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.apps = (data.apps || []).filter((app) => app.status !== "hidden");
+    feedbackEmail = data.site?.feedbackEmail || feedbackEmail;
   } catch {
     state.apps = FALLBACK_CATALOG.apps;
   }
 
+  setupFeedback(feedbackEmail);
   renderFilters();
   renderCatalog();
 }
