@@ -47,6 +47,26 @@
         "Color-coded defense alerts for open-3 and 4-in-a-row threats",
         "Saved per-level win/loss scores and up to 3 undos per game"
       ]
+    },
+    {
+      "id": "mathgrade",
+      "name": "MathGrade",
+      "tagline": "Adaptive elementary math challenge for Grades 1–6 — with visual geometry and emailed reports!",
+      "description": "Discover where a student shines in elementary math! Pick a starting grade from Grade 1 to Grade 6 and answer 20 adaptive questions covering arithmetic, fractions, decimals, word problems, pre-algebra, and visual geometry diagrams. Difficulty adjusts quietly behind the scenes, and when finished you can view the skill breakdown on screen or email the report straight to a parent.",
+      "url": "https://mathgrade.freekidapps.org",
+      "image": "assets/mathgrade-cover.jpg",
+      "imageAlt": "Comic illustration of smiling math buddies — a golden star ruler, happy blue 3D cube, coral triangle in red sneakers, and floating plus, multiply, and fraction symbols celebrating with confetti",
+      "category": "Math & Learning",
+      "ages": "Ages 6–12",
+      "ctaLabel": "Open MathGrade",
+      "status": "live",
+      "featured": false,
+      "accent": "meadow",
+      "highlights": [
+        "Adaptive Grades 1–6 questions with fresh numbers on every run",
+        "Visual geometry diagrams for shapes, angles, area, and volume",
+        "View your skill breakdown on screen or email the report"
+      ]
     }
   ]
 }
