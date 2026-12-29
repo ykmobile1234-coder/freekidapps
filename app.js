@@ -177,57 +177,56 @@ function openAppDialog(app) {
   elements.dialog.showModal();
 }
 
-function createFeaturedCard(app) {
+function createAppCard(app, index = 0) {
   const article = document.createElement("article");
-  article.className = "featured-app";
-  article.id = `app-featured-${app.id}`;
+  article.className = "app-card";
+  article.id = `app-card-${app.id}`;
 
   const media = document.createElement("div");
-  media.className = "featured-media";
+  media.className = "app-card-media";
   const img = document.createElement("img");
   img.src = app.image;
   img.alt = app.imageAlt || `${app.name} cover illustration`;
-  img.loading = "eager";
+  img.loading = index < 2 ? "eager" : "lazy";
   media.appendChild(img);
 
   const body = document.createElement("div");
-  body.className = "featured-body";
+  body.className = "app-card-body";
 
   const tags = document.createElement("div");
   tags.className = "tag-row";
-  tags.appendChild(createTag("Featured App", "featured"));
   if (app.category) tags.appendChild(createTag(app.category, "category"));
   if (app.ages) tags.appendChild(createTag(app.ages, "age"));
 
   const title = document.createElement("h3");
-  title.className = "featured-title";
+  title.className = "app-card-title";
   title.textContent = app.name;
 
   const domainLink = document.createElement("a");
-  domainLink.className = "featured-domain";
+  domainLink.className = "app-card-domain";
   domainLink.href = app.url;
   domainLink.target = "_blank";
   domainLink.rel = "noopener noreferrer";
   domainLink.textContent = formatHost(app.url);
 
   const desc = document.createElement("p");
-  desc.className = "featured-desc";
-  desc.textContent = app.description || app.tagline;
+  desc.className = "app-card-desc";
+  desc.textContent = app.tagline || app.description;
 
   const highlights = document.createElement("ul");
-  highlights.className = "highlight-list";
+  highlights.className = "highlight-list app-card-highlights";
   (app.highlights || []).forEach((item) => {
     const li = document.createElement("li");
     li.append(createCheckIcon(), document.createTextNode(item));
     highlights.appendChild(li);
   });
 
-  const actions = document.createElement("div");
-  actions.className = "card-actions";
+  const footer = document.createElement("div");
+  footer.className = "app-card-footer";
 
   const openLink = document.createElement("a");
   openLink.id = `open-${app.id}-btn`;
-  openLink.className = `btn ${getButtonVariant(app.accent)}`;
+  openLink.className = `btn ${getButtonVariant(app.accent)} btn--sm`;
   openLink.href = app.url;
   openLink.target = "_blank";
   openLink.rel = "noopener noreferrer";
@@ -243,64 +242,8 @@ function createFeaturedCard(app) {
   infoBtn.textContent = "App Details";
   infoBtn.addEventListener("click", () => openAppDialog(app));
 
-  actions.append(openLink, infoBtn);
-  body.append(tags, title, domainLink, desc, highlights, actions);
-  article.append(media, body);
-  return article;
-}
-
-function createAppCard(app) {
-  const article = document.createElement("article");
-  article.className = "app-card";
-  article.id = `app-card-${app.id}`;
-
-  const media = document.createElement("div");
-  media.className = "app-card-media";
-  const img = document.createElement("img");
-  img.src = app.image;
-  img.alt = app.imageAlt || `${app.name} cover illustration`;
-  img.loading = "lazy";
-  media.appendChild(img);
-
-  const body = document.createElement("div");
-  body.className = "app-card-body";
-
-  const tags = document.createElement("div");
-  tags.className = "tag-row";
-  if (app.category) tags.appendChild(createTag(app.category, "category"));
-  if (app.ages) tags.appendChild(createTag(app.ages, "age"));
-
-  const title = document.createElement("h3");
-  title.className = "app-card-title";
-  title.textContent = app.name;
-
-  const desc = document.createElement("p");
-  desc.className = "app-card-desc";
-  desc.textContent = app.tagline || app.description;
-
-  const footer = document.createElement("div");
-  footer.className = "app-card-footer";
-
-  const openLink = document.createElement("a");
-  openLink.id = `open-${app.id}-btn`;
-  openLink.className = `btn ${getButtonVariant(app.accent)} btn--sm`;
-  openLink.href = app.url;
-  openLink.target = "_blank";
-  openLink.rel = "noopener noreferrer";
-  openLink.append(
-    document.createTextNode(app.shortCtaLabel || "Open"),
-    createExternalArrowIcon()
-  );
-
-  const infoBtn = document.createElement("button");
-  infoBtn.type = "button";
-  infoBtn.id = `details-${app.id}-btn`;
-  infoBtn.className = "btn btn--secondary btn--sm";
-  infoBtn.textContent = "Details";
-  infoBtn.addEventListener("click", () => openAppDialog(app));
-
   footer.append(openLink, infoBtn);
-  body.append(tags, title, desc, footer);
+  body.append(tags, title, domainLink, desc, highlights, footer);
   article.append(media, body);
   return article;
 }
@@ -365,21 +308,10 @@ function renderCatalog() {
     return;
   }
 
-  const featuredApp =
-    state.activeCategory === "All" && !query
-      ? filtered.find((app) => app.featured) || filtered[0]
-      : null;
+  elements.appsGrid.classList.toggle("apps-grid--two", state.apps.length <= 2);
 
-  if (featuredApp) {
-    elements.featuredMount.appendChild(createFeaturedCard(featuredApp));
-  }
-
-  const gridApps = featuredApp
-    ? filtered.filter((app) => app.id !== featuredApp.id)
-    : filtered;
-
-  gridApps.forEach((app) => {
-    elements.appsGrid.appendChild(createAppCard(app));
+  filtered.forEach((app, index) => {
+    elements.appsGrid.appendChild(createAppCard(app, index));
   });
 }
 
@@ -419,13 +351,11 @@ async function copyTextToClipboard(text) {
   return copied;
 }
 
-function setupFeedback(feedbackEmail) {
+function applyFeedbackEmail(feedbackEmail) {
   const email = feedbackEmail || "feedback@freekidapps.org";
   const encodedEmail = encodeURIComponent(email);
   const subject = encodeURIComponent("FreeKidApps.org Feedback");
 
-  const feedbackDialog = document.getElementById("feedback-dialog");
-  const feedbackCloseBtn = document.getElementById("feedback-dialog-close-btn");
   const feedbackEmailText = document.getElementById("feedback-email-text");
   const gmailLink = document.getElementById("feedback-gmail-link");
   const outlookLink = document.getElementById("feedback-outlook-link");
@@ -437,6 +367,17 @@ function setupFeedback(feedbackEmail) {
   if (outlookLink) {
     outlookLink.href = `https://outlook.live.com/mail/0/deeplink/compose?to=${encodedEmail}&subject=${subject}`;
   }
+
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.dataset.copyEmail = email;
+  });
+}
+
+function setupFeedback(feedbackEmail) {
+  applyFeedbackEmail(feedbackEmail);
+
+  const feedbackDialog = document.getElementById("feedback-dialog");
+  const feedbackCloseBtn = document.getElementById("feedback-dialog-close-btn");
 
   if (feedbackDialog) {
     document.querySelectorAll("[data-open-feedback]").forEach((btn) => {
@@ -457,7 +398,6 @@ function setupFeedback(feedbackEmail) {
   }
 
   document.querySelectorAll("[data-copy-email]").forEach((btn) => {
-    btn.dataset.copyEmail = email;
     if (!btn.dataset.originalLabel) {
       btn.dataset.originalLabel = btn.textContent.trim();
     }
@@ -476,25 +416,25 @@ function setupFeedback(feedbackEmail) {
 
 async function init() {
   setupDialog();
+  setupFeedback("feedback@freekidapps.org");
 
   elements.searchInput?.addEventListener("input", (event) => {
     state.searchQuery = event.target.value;
     renderCatalog();
   });
 
-  let feedbackEmail = "feedback@freekidapps.org";
-
   try {
     const response = await fetch("./apps.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.apps = (data.apps || []).filter((app) => app.status !== "hidden");
-    feedbackEmail = data.site?.feedbackEmail || feedbackEmail;
+    if (data.site?.feedbackEmail) {
+      applyFeedbackEmail(data.site.feedbackEmail);
+    }
   } catch {
     state.apps = FALLBACK_CATALOG.apps;
   }
 
-  setupFeedback(feedbackEmail);
   renderFilters();
   renderCatalog();
 }
