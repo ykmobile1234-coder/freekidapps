@@ -92,7 +92,7 @@
       "id": "zigway",
       "name": "Zigway",
       "tagline": "Build a winding highway from stop 1 to the finish across every block — then watch the car drive it!",
-      "description": "Pave one continuous asphalt road from stop 1 through every numbered highway sign in order, covering every single block on the map without crossing your own road or red-and-white roadblocks. Choose from 5×5, 6×6, 7×7, or 8×8 maps, watch a red sports car zoom along your finished highway, and print unlimited hollow-circle puzzle packs with answer keys!",
+      "description": "Pave one continuous asphalt road from stop 1 through every numbered highway sign in order, covering every single block on the map without crossing your own road or red-and-white roadblocks. Choose from 5×5, 6×6, 7×7, or 8×8 maps, watch a red sports car zoom along your finished highway, or print any map straight from your browser!",
       "url": "https://zigway.freekidapps.org",
       "image": "assets/zigway-cover.jpg",
       "imageAlt": "Comic illustration of a smiling red cartoon sports car driving along a winding asphalt highway on a sunny green park map past numbered highway signs 1, 2, 3, 4 and red-and-white roadblock barricades",
@@ -105,7 +105,7 @@
       "highlights": [
         "5×5, 6×6, 7×7 & 8×8 maps with fresh puzzles every round",
         "Watch a red car drive your completed highway around every turn",
-        "Includes printable puzzle packs & vector PDF sheets with answer keys"
+        "Print-friendly layout right from your browser with hollow circles"
       ]
     }
   ]
