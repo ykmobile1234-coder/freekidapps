@@ -74,6 +74,28 @@ const FALLBACK_CATALOG = {
         "View your skill breakdown on screen or email the report",
       ],
     },
+    {
+      id: "speedmath",
+      name: "Speed Math",
+      tagline: "Beat the clock with quick math estimation — pick the closest answer before time runs out!",
+      description:
+        "Build number sense with fast, grade-matched estimation challenges for Grades 1–5. Each question offers four widely spaced choices, so kids learn to round, compare, and trust their instincts instead of calculating exactly. Pick a grade, set a 5–20 second timer, chase streaks, and review missed questions with friendly mental-math shortcuts.",
+      url: "https://speedmath.freekidapps.org",
+      image: "assets/speedmath-cover.jpg",
+      imageAlt:
+        "Comic illustration of a smiling stopwatch character in red sneakers running toward four colorful answer bubbles, with the green bubble glowing with a checkmark among floating math symbols and confetti",
+      category: "Math & Learning",
+      ages: "Ages 6–11",
+      ctaLabel: "Play Speed Math",
+      status: "live",
+      featured: false,
+      accent: "meadow",
+      highlights: [
+        "Grade 1–5 estimation questions with fresh numbers every round",
+        "Adjustable 5–20 second timer with streaks and results summary",
+        "Mental-math shortcuts after every question to build number sense",
+      ],
+    },
   ],
 };
 
